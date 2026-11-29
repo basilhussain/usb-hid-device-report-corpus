@@ -4,6 +4,11 @@ VID:PID    0B05:1B30
 Type       Real device
 Source     https://github.com/seerge/g-helper/issues/5578
 
+Notes
+  - Potential bug in the report descriptor of Interface 3. It describes an NKRO key bitmap input,
+    but flags it as an Array, not as Variable. Arrays are supposed to contain indexes into a range
+    of Usages, but with a Logical Min/Max of just 0/1, technically each key reported can only index
+    into the first two Usages (in this case, for the given range, Undefined and ErrorRollOver).
 
 Interfaces
   Interface 0: 1 endpoint, class 03 (HID), subclass 01 (boot), protocol 01 (keyboard), endpoint max packet 8 bytes
