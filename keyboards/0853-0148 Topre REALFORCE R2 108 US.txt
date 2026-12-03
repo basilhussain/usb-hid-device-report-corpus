@@ -9,6 +9,10 @@ Notes
   - Interface 0 boot keyboard; interface 1 starts with Consumer Control, then an NKRO keyboard. With
     NKRO switched on, keys go to interface 1 (libinput issue "NKRO on Topre Realforce R2 keyboard").
     Interface numbers assumed.
+  - Potential bug in the report descriptor of Interface 1. Report ID 2 has an NKRO key bitmap input,
+    but flags it as an Array, not as Variable. Arrays are supposed to contain indexes into a range
+    of Usages, but with a Logical Min/Max of just 0/1, technically each key reported can only index
+    into the first two Usages (in this case, for the given range, Undefined and ErrorRollOver).
 
 Interfaces
   Interface 0: class 03 (HID), subclass 01 (boot), protocol 01 (keyboard), endpoint max packet 8 bytes
